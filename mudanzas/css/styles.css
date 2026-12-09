@@ -70,7 +70,7 @@ body {
   overflow-x: hidden;
 }
 
-img { display: block; max-width: 100%; border-radius: 0; filter: none; }
+img { display: block; max-width: 100%; height: auto; border-radius: 0; filter: none; }
 a { color: inherit; text-decoration: none; }
 
 h1, h2, h3 {
@@ -194,6 +194,7 @@ body::after {
   white-space: nowrap;
 }
 .marca-estrella { font-size: 0.82rem; font-weight: 700; color: var(--amarillo); white-space: nowrap; }
+@media (max-width: 439px) { .marca-nombre { display: none; } }
 
 .marca-enlaces { display: none; gap: 1.6rem; margin-left: auto; }
 .marca-enlaces a { font-size: 0.82rem; font-weight: 500; color: var(--papel-tenue); transition: color 0.2s var(--curva); }
@@ -252,18 +253,20 @@ body::after {
   z-index: 0;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: center;
   clip-path: polygon(14% 0, 100% 0, 100% 100%, 0 100%);
 }
 /* El furgon sale cortado arriba en el dibujo original. Alineado al borde
    superior del panel, ese corte deja de flotar: se vuelve un sangrado. */
 .hero-panel img {
-  width: 116%;
+  width: 178%;
   max-width: none;
   margin: 0 0 0 4%;
   flex: none;
 }
 .hero-panel figcaption {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
   font-family: var(--display);
   font-weight: 800;
   text-transform: uppercase;
@@ -283,21 +286,24 @@ body::after {
 }
 @media (max-width: 1099px) {
   .hero-panel { width: 50%; }
-  .hero-panel img { width: 128%; }
+  .hero-panel img { width: 168%; }
 }
 @media (max-width: 739px) {
   /* En celular el panel vertical no cabe: el camion pasa a ser una franja
      baja, detras del bloque de texto, con el mismo amarillo. */
+  /* En celular el camion entero no cabe de pie: pasa a ser una franja baja.
+     El alto de la franja lo manda la foto, no un porcentaje inventado — asi
+     se ve el camion completo y no un primer plano de la cabina. */
   .hero-panel {
     top: auto; left: 0; right: 0; bottom: 0;
-    width: 100%; height: 34%;
-    clip-path: polygon(0 18%, 100% 0, 100% 100%, 0 100%);
-    opacity: 0.9;
+    width: 100%; height: auto;
+    clip-path: polygon(0 22%, 100% 0, 100% 100%, 0 100%);
+    justify-content: flex-end;
   }
-  .hero-panel img { width: 170%; margin-left: -18%; }
+  .hero-panel img { width: 124%; margin: 0 0 0 -12%; }
   .hero-panel figcaption { display: none; }
-  .hero { justify-content: flex-start; padding-top: calc(var(--nav-h) + 1.4rem); }
-  .hero .envoltura { padding-bottom: 32%; }
+  .hero { justify-content: flex-start; padding-top: calc(var(--nav-h) + 1.2rem); }
+  .hero .envoltura { padding-bottom: 140px; }
 }
 
 .hero-rotulo { display: flex; align-items: center; gap: 0.7rem; margin-bottom: clamp(0.7rem, 1.5vh, 1.5rem); }
