@@ -505,6 +505,18 @@ section { padding: clamp(3.4rem, 8vw, 6rem) 0; }
   gap: 0.7rem;
 }
 .resena--respuesta { background: transparent; border-style: dashed; }
+/* La respuesta del dueno no es una resena mas: cierra el bloque a lo ancho.
+   Asi no queda una tarjeta huerfana en la ultima fila. */
+@media (min-width: 960px) {
+  .resena--respuesta {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+    gap: 1.4rem;
+  }
+  .resena--respuesta p { flex: 1; }
+  .resena--respuesta .resena-pie { margin: 0; flex: 0 0 auto; text-align: right; }
+}
 .resena-estrellas { color: var(--amarillo); font-size: 0.9rem; letter-spacing: 0.12em; }
 .resena p { margin: 0; font-size: 0.94rem; }
 .resena-pie { margin-top: auto; font-size: 0.79rem; color: var(--papel-tenue); }
@@ -531,7 +543,7 @@ section { padding: clamp(3.4rem, 8vw, 6rem) 0; }
    =========================================================================== */
 footer { background: var(--papel); color: var(--sobre-amarillo); padding: clamp(2.6rem, 6vw, 4rem) 0 1.8rem; }
 .pie-top { display: grid; grid-template-columns: 1fr; gap: 2rem; }
-.pie-marca img { width: 200px; height: auto; margin-bottom: 0.9rem; }
+.pie-marca img { width: 230px; height: auto; margin-bottom: 0.9rem; }
 .pie-marca p { font-size: 0.9rem; margin: 0; max-width: 38ch; color: color-mix(in oklch, var(--sobre-amarillo) 78%, transparent); }
 .pie-col h4 { font-family: var(--display); font-size: 1.05rem; text-transform: uppercase; margin: 0 0 0.6rem; }
 .pie-col a, .pie-col span { display: block; font-size: 0.9rem; margin-bottom: 0.3rem; color: color-mix(in oklch, var(--sobre-amarillo) 78%, transparent); }
@@ -546,6 +558,7 @@ footer { background: var(--papel); color: var(--sobre-amarillo); padding: clamp(
   justify-content: space-between;
   font-size: 0.79rem;
   color: color-mix(in oklch, var(--sobre-amarillo) 65%, transparent);
+  padding-right: 9rem;   /* el boton flotante vive en esa esquina */
 }
 
 /* Botón flotante: en un oficio el contacto no se busca, se tropieza. */
